@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — PayVault</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" class="brand">
+        <span class="brand-mark">PV</span>
+        <span id="sideBrandName">PayVault</span>
+      </a>
+
+      <nav class="nav-list" id="userNav">
+        <button type="button" class="nav-item active" data-section="dashboard">📊 Dashboard</button>
+        <button type="button" class="nav-item" data-section="addMoney">➕ Add Money</button>
+        <button type="button" class="nav-item" data-section="gateway">📱 Payment Gateway</button>
+        <button type="button" class="nav-item" data-section="history">🧾 Transaction History</button>
+        <button type="button" class="nav-item" data-section="withdraw">💸 Withdraw</button>
+        <button type="button" class="nav-item" data-section="profile">👤 Profile</button>
+        <button type="button" class="nav-item" data-section="about">ℹ️ About</button>
+      </nav>
+
+      <div style="display:grid; gap:8px; margin-top:16px;">
+        <a href="admin.html" class="btn btn-ghost btn-sm">🛡️ Admin Panel</a>
+        <button type="button" class="btn btn-danger btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button type="button" class="btn btn-ghost btn-sm mobile-menu-btn" id="menuToggle">☰</button>
+          <div>
+            <h2 id="pageTitle" style="font-size:1.35rem;">Dashboard</h2>
+            <p id="userGreeting" style="font-size:0.86rem; color:var(--text-muted);"></p>
+          </div>
+        </div>
+        <div class="glass-card" style="padding:10px 16px; border-radius:12px;">
+          <span style="font-size:0.78rem; color:var(--text-muted);">Balance</span>
+          <strong id="topBalance" style="display:block; font-size:1.1rem; color:#34d399;">৳0</strong>
+        </div>
+      </div>
+
+      <!-- Maintenance Banner -->
+      <div id="maintenanceBanner" class="glass-card" style="display:none; padding:18px; border-color:rgba(245,158,11,0.5); margin-bottom:20px;">
+        <strong>⚠️ Maintenance Mode Active:</strong> অ্যাডমিন সাময়িকভাবে নতুন লেনদেন বন্ধ রেখেছেন।
+      </div>
+
+      <!-- 1. Dashboard Overview -->
+      <section class="section-panel" id="sec-dashboard">
+        <div class="stats-grid">
+          <div class="glass-card stat-card">
+            <span>Available Balance</span>
+            <h3 id="statBalance">৳0</h3>
+          </div>
+          <div class="glass-card stat-card">
+            <span>Total Approved Deposit</span>
+            <h3 id="statDeposit">৳0</h3>
+          </div>
+          <div class="glass-card stat-card">
+            <span>Total Approved Withdraw</span>
+            <h3 id="statWithdraw">৳0</h3>
+          </div>
+          <div class="glass-card stat-card">
+            <span>Pending Requests</span>
+            <h3 id="statPending">0</h3>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:22px; margin-bottom:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3>Quick Actions</h3>
+              <p style="color:var(--text-muted); font-size:0.9rem;">
+                Limit: <span id="limitText">৳1,000 – ৳25,000</span> • Fee: <span id="feeText">10%</span>
+              </p>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn btn-primary btn-sm" data-jump="addMoney">+ Add Money</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-jump="gateway">View Bangla QR</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-jump="withdraw">Withdraw</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:22px;">
+          <h3 style="margin-bottom:14px;">Recent Transactions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Type</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Fee</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="recentTxnBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Add Money -->
+      <section class="section-panel" id="sec-addMoney" style="display:none;">
+        <div class="glass-card" style="padding:26px; max-width:620px;">
+          <h3 style="margin-bottom:6px;">Add Money Request</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">
+            Payment Gateway পেজ থেকে Bangla QR বা নাম্বারে পেমেন্ট করে TrxID সাবমিট করুন।
+          </p>
+          <form id="addMoneyForm">
+            <div class="form-group">
+              <label class="form-label" for="depositMethod">Payment Method</label>
+              <select id="depositMethod" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="depositAmount">Amount (BDT)</label>
+              <input type="number" id="depositAmount" class="form-control" min="1" step="any" placeholder="যেমন: 2000" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="depositSender">Sender Number / Reference</label>
+              <input type="text" id="depositSender" class="form-control" placeholder="017xxxxxxxx" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="depositTrxId">Transaction ID (TrxID)</label>
+              <input type="text" id="depositTrxId" class="form-control" placeholder="TRX987654321" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Deposit Request</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. Payment Gateway -->
+      <section class="section-panel" id="sec-gateway" style="display:none;">
+        <div class="gateway-grid">
+          <div class="glass-card qr-box">
+            <h3 id="qrTitle">Bangla QR Merchant</h3>
+            <p style="color:var(--text-muted); font-size:0.86rem;">Scan & Pay using supported banking/wallet app</p>
+            <div class="qr-preview">
+              <img id="banglaQrImg" src="" alt="Bangla QR Code" />
+            </div>
+            <a id="downloadQrBtn" class="btn btn-ghost btn-sm" download="bangla-qr.png">Download QR</a>
+          </div>
+
+          <div class="glass-card" style="padding:24px;">
+            <h3 style="margin-bottom:6px;">Payment Numbers</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:16px;">
+              অ্যাডমিনের সেট করা সক্রিয় নাম্বারগুলো কপি করে পেমেন্ট করুন।
+            </p>
+            <div class="method-list" id="gatewayMethodsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Transaction History -->
+      <section class="section-panel" id="sec-history" style="display:none;">
+        <div class="glass-card" style="padding:22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <h3>All Transactions</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <select id="historyFilterType" class="form-control" style="width:auto;">
+                <option value="all">All Types</option>
+                <option value="deposit">Deposit</option>
+                <option value="withdraw">Withdraw</option>
+              </select>
+              <select id="historyFilterStatus" class="form-control" style="width:auto;">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Type</th>
+                  <th>Method</th>
+                  <th>Account / TrxID</th>
+                  <th>Amount</th>
+                  <th>Fee</th>
+                  <th>Net</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="fullTxnBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Withdraw -->
+      <section class="section-panel" id="sec-withdraw" style="display:none;">
+        <div class="glass-card" style="padding:26px; max-width:620px;">
+          <h3 style="margin-bottom:6px;">Withdraw Balance</h3>
+          <p id="withdrawRuleText" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;"></p>
+
+          <form id="withdrawForm">
+            <div class="form-group">
+              <label class="form-label" for="withdrawMethod">Withdraw Method</label>
+              <select id="withdrawMethod" class="form-control" required>
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Rocket">Rocket</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Crypto (USDT)">Crypto (USDT - Demo)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="withdrawAccount">Wallet Number / Account / Address</label>
+              <input type="text" id="withdrawAccount" class="form-control" placeholder="017xxxxxxxx বা Bank Account" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="withdrawAmount">Amount (BDT)</label>
+              <input type="number" id="withdrawAmount" class="form-control" step="any" placeholder="1000 - 25000" required />
+            </div>
+
+            <div class="glass-card" style="padding:16px; margin-bottom:18px; background:rgba(9,14,26,0.7);">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="color:var(--text-muted);">Requested Amount</span>
+                <strong id="calcGross">৳0</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span style="color:var(--text-muted);">Charge (<span id="calcFeeLabel">10%</span>)</span>
+                <strong id="calcFee" style="color:#fbbf24;">৳0</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border); padding-top:8px;">
+                <span>You Will Receive</span>
+                <strong id="calcNet" style="color:#34d399;">৳0</strong>
+              </div>
+            </div>
+
+            <p id="withdrawError" style="color:#f87171; font-size:0.88rem; margin-bottom:12px; min-height:20px;"></p>
+            <button type="submit" class="btn btn-primary">Submit Withdraw Request</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. Profile -->
+      <section class="section-panel" id="sec-profile" style="display:none;">
+        <div class="glass-card" style="padding:26px; max-width:620px;">
+          <h3 style="margin-bottom:16px;">User Profile</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label class="form-label">User ID</label>
+              <input type="text" id="profId" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profName">Full Name</label>
+              <input type="text" id="profName" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profPhone">Phone</label>
+              <input type="text" id="profPhone" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profEmail">Email</label>
+              <input type="email" id="profEmail" class="form-control" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7. About -->
+      <section class="section-panel" id="sec-about" style="display:none;">
+        <div class="glass-card" style="padding:26px; max-width:760px;">
+          <h3 style="margin-bottom:12px;">About Platform</h3>
+          <p id="aboutTextContent" style="color:var(--text-muted); white-space:pre-line;"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
