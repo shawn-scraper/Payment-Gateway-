@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayVault — Premium Payment Gateway & Wallet Demo</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">PV</span>
+        <span id="navBrandName">PayVault</span>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="admin.html" class="btn btn-ghost btn-sm">Admin Panel</a>
+        <a href="#authSection" class="btn btn-primary btn-sm">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="authSection">
+      <div>
+        <div class="hero-pill">✦ Local-First Demo • Bangla QR & Wallet UI</div>
+        <h1>
+          প্রিমিয়াম পেমেন্ট গেটওয়ে ও <span class="gradient-text">ডিজিটাল ওয়ালেট</span> এক্সপেরিয়েন্স
+        </h1>
+        <p>
+          অ্যাকাউন্ট খুলে Bangla QR, bKash, Nagad ও Rocket মেথড দেখুন, Add Money রিকোয়েস্ট পাঠান,
+          ট্রানজ্যাকশন হিস্ট্রি ট্র্যাক করুন এবং ১০% চার্জে (৳১,০০০ – ৳২৫,০০০) Withdraw সিস্টেম টেস্ট করুন।
+        </p>
+
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost" id="fillDemoBtn">Fill Demo User</button>
+          <a href="#features" class="btn btn-ghost">Explore Features</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <strong>৳1,000 – ৳25,000</strong>
+            <span>Withdraw Limit</span>
+          </div>
+          <div class="metric-box">
+            <strong>10% Fee</strong>
+            <span>Auto Deduction</span>
+          </div>
+          <div class="metric-box">
+            <strong>100% Control</strong>
+            <span>Admin Panel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card auth-card">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-tab="login">Login</button>
+          <button type="button" class="auth-tab" data-tab="register">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="loginIdentifier">Email বা Phone Number</label>
+            <input
+              type="text"
+              id="loginIdentifier"
+              class="form-control"
+              placeholder="demo@payvault.local বা 01711111111"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login to Dashboard</button>
+          <p style="margin-top:12px; font-size:0.82rem; color:var(--text-muted); text-align:center;">
+            Demo: <code>demo@payvault.local</code> / <code>user123</code>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" style="display:none;">
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name</label>
+            <input type="text" id="regName" class="form-control" placeholder="আপনার নাম" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPhone">Mobile Number</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="017xxxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="কমপক্ষে ৬ অক্ষর" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-title">
+        <h2>সবকিছু এক প্ল্যাটফর্মে</h2>
+        <p>ইউজার ড্যাশবোর্ড থেকে শুরু করে অ্যাডমিন কন্ট্রোল—প্রতিটি অংশ আলাদা ও গোছানো</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Bangla QR & Wallets</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">
+            অ্যাডমিনের সেট করা Bangla QR কোড এবং bKash, Nagad, Rocket নাম্বার কপি করার সুবিধা।
+          </p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Add Money & History</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">
+            TrxID সাবমিট করে ডিপোজিট রিকোয়েস্ট পাঠান এবং Pending, Approved ও Rejected স্ট্যাটাস দেখুন।
+          </p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">💸</div>
+          <h3>Smart Withdraw</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">
+            মিনিমাম ৳১,০০০ থেকে ম্যাক্সিমাম ৳২৫,০০০ লিমিট এবং লাইভ ১০% চার্জ ক্যালকুলেটর।
+          </p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Full Admin Control</h3>
+          <p style="color:var(--text-muted); font-size:0.92rem; margin-top:6px;">
+            QR আপলোড, নাম্বার ম্যানেজমেন্ট, লিমিট/ফি পরিবর্তন, মেনু অন/অফ এবং ইউজার ব্যালেন্স কন্ট্রোল।
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script>
+    (function initLanding() {
+      const state = getState();
+      document.getElementById("navBrandName").textContent = state.settings.brandName || "PayVault";
+
+      // If already logged in, redirect to dashboard
+      if (getCurrentUser()) {
+        window.location.href = "dashboard.html";
+        return;
+      }
+
+      const tabs = document.querySelectorAll(".auth-tab");
+      const loginForm = document.getElementById("loginForm");
+      const registerForm = document.getElementById("registerForm");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const isLogin = tab.dataset.tab === "login";
+          loginForm.style.display = isLogin ? "block" : "none";
+          registerForm.style.display = isLogin ? "none" : "block";
+        });
+      });
+
+      document.getElementById("fillDemoBtn").addEventListener("click", () => {
+        document.getElementById("loginIdentifier").value = "demo@payvault.local";
+        document.getElementById("loginPassword").value = "user123";
+        showToast("Demo credentials filled");
+      });
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const identifier = document.getElementById("loginIdentifier").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+
+        const db = getState();
+        const user = db.users.find(
+          (u) =>
+            (u.email.toLowerCase() === identifier || u.phone.trim() === identifier) &&
+            u.password === password
+        );
+
+        if (!user) {
+          showToast("ভুল Email/Phone বা Password!");
+          return;
+        }
+        if (user.status === "blocked") {
+          showToast("আপনার অ্যাকাউন্টটি ব্লক করা হয়েছে।");
+          return;
+        }
+
+        setSessionUserId(user.id);
+        showToast("লগইন সফল হয়েছে!");
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 450);
+      });
+
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("regName").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const password = document.getElementById("regPassword").value;
+
+        const db = getState();
+        const exists = db.users.some(
+          (u) => u.email.toLowerCase() === email || u.phone.trim() === phone
+        );
+        if (exists) {
+          showToast("এই Email বা Phone দিয়ে আগেই অ্যাকাউন্ট আছে!");
+          return;
+        }
+
+        const newUser = {
+          id: "USR-" + Math.floor(1000 + Math.random() * 9000),
+          name,
+          phone,
+          email,
+          password,
+          balance: 0,
+          status: "active",
+          createdAt: new Date().toISOString()
+        };
+
+        db.users.push(newUser);
+        saveState(db);
+        setSessionUserId(newUser.id);
+
+        showToast("অ্যাকাউন্ট তৈরি হয়েছে!");
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 450);
+      });
+    })();
+  </script>
+</body>
+</html>
